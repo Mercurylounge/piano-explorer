@@ -1,0 +1,17 @@
+{
+  "name": "Piano Explorer",
+  "short_name": "PianoExplorer",
+  "description": "Learn piano chords, hear them, understand them",
+  "start_url": "/piano-explorer/",
+  "scope": "/piano-explorer/",
+  "display": "standalone",
+  "background_color": "#0f0f0f",
+  "theme_color": "#0f0f0f",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

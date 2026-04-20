@@ -1,0 +1,156 @@
+/* ── Saved Progressions ─────────────────────────────────────────── */
+
+.saved-progressions {
+  width: 100%;
+  max-width: 900px;
+  margin-top: 16px;
+}
+
+.saved-progressions__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.saved-progressions__title {
+  font-size: 14px;
+  font-weight: 600;
+  color: #aaa;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.saved-progressions__actions {
+  display: flex;
+  gap: 6px;
+}
+
+.saved-progressions__btn {
+  padding: 4px 12px;
+  border: 1px solid #333;
+  border-radius: 5px;
+  background: #1e1e1e;
+  color: #ccc;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.saved-progressions__btn:hover {
+  background: #2a2a2a;
+  border-color: #555;
+  color: #fff;
+}
+
+.saved-progressions__btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}
+
+.saved-progressions__btn--primary {
+  background: #1e3a5f;
+  border-color: #3b82f6;
+  color: #6db3ff;
+}
+
+.saved-progressions__btn--primary:hover {
+  background: #2563eb;
+  color: #fff;
+}
+
+.saved-progressions__list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.saved-progression-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #161616;
+  border: 1px solid #222;
+  border-radius: 6px;
+}
+
+.saved-progression-item__info {
+  flex: 1;
+  cursor: pointer;
+}
+
+.saved-progression-item__name {
+  font-size: 14px;
+  font-weight: 600;
+  color: #ddd;
+}
+
+.saved-progression-item__chords {
+  font-size: 12px;
+  color: #888;
+  margin-top: 2px;
+}
+
+.saved-progression-item__actions {
+  display: flex;
+  gap: 4px;
+}
+
+.saved-progression-item__btn {
+  padding: 3px 8px;
+  border: 1px solid #333;
+  border-radius: 4px;
+  background: transparent;
+  color: #666;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.saved-progression-item__btn:hover {
+  color: #aaa;
+  border-color: #555;
+}
+
+.saved-progression-item__btn--delete:hover {
+  color: #ef4444;
+  border-color: #ef4444;
+}
+
+.saved-progressions__empty {
+  font-size: 13px;
+  color: #555;
+  font-style: italic;
+  padding: 8px 0;
+}
+
+/* ── Save dialog ───────────────────────────────────────────────── */
+
+.save-dialog {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 8px;
+}
+
+.save-dialog__input {
+  flex: 1;
+  padding: 6px 10px;
+  border: 1px solid #333;
+  border-radius: 5px;
+  background: #1e1e1e;
+  color: #ddd;
+  font-size: 13px;
+  outline: none;
+}
+
+.save-dialog__input:focus {
+  border-color: #3b82f6;
+}
+
+.saved-progressions__toast {
+  font-size: 12px;
+  color: #22c55e;
+  margin-left: 8px;
+}

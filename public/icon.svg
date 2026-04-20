@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="64" fill="#0f0f0f"/>
+  <!-- White keys -->
+  <rect x="56" y="120" width="48" height="280" rx="4" fill="#f0f0f0"/>
+  <rect x="113" y="120" width="48" height="280" rx="4" fill="#f0f0f0"/>
+  <rect x="170" y="120" width="48" height="280" rx="4" fill="#f0f0f0"/>
+  <rect x="227" y="120" width="48" height="280" rx="4" fill="#f0f0f0"/>
+  <rect x="284" y="120" width="48" height="280" rx="4" fill="#f0f0f0"/>
+  <rect x="341" y="120" width="48" height="280" rx="4" fill="#f0f0f0"/>
+  <rect x="398" y="120" width="48" height="280" rx="4" fill="#f0f0f0"/>
+  <!-- Black keys -->
+  <rect x="86" y="120" width="32" height="170" rx="3" fill="#1a1a1a"/>
+  <rect x="143" y="120" width="32" height="170" rx="3" fill="#1a1a1a"/>
+  <rect x="257" y="120" width="32" height="170" rx="3" fill="#1a1a1a"/>
+  <rect x="314" y="120" width="32" height="170" rx="3" fill="#1a1a1a"/>
+  <rect x="371" y="120" width="32" height="170" rx="3" fill="#1a1a1a"/>
+  <!-- Highlighted key (root) -->
+  <rect x="170" y="120" width="48" height="280" rx="4" fill="#f59e0b" opacity="0.9"/>
+  <!-- Highlighted keys (chord tones) -->
+  <rect x="284" y="120" width="48" height="280" rx="4" fill="#3b82f6" opacity="0.8"/>
+  <rect x="398" y="120" width="48" height="280" rx="4" fill="#3b82f6" opacity="0.8"/>
+</svg>

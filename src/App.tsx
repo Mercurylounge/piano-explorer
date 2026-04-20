@@ -9,6 +9,7 @@ import type { AppMode } from './components/ModePicker'
 import ExploreReadout from './components/ExploreReadout'
 import SuggestionPanel from './components/SuggestionPanel'
 import LearnPanel from './components/LearnPanel'
+import SavedProgressions from './components/SavedProgressions'
 import type { RememberedChord } from './state/AppState'
 import { getInversions, type InversionName } from './music/inversions'
 import { getFingerNumbers, type Hand } from './music/fingering'
@@ -83,6 +84,10 @@ function App() {
 
   const handleClearProgression = useCallback(() => {
     setProgression([])
+  }, [])
+
+  const handleLoadProgression = useCallback((chords: readonly RememberedChord[]) => {
+    setProgression([...chords])
   }, [])
 
   const handleUndoLast = useCallback(() => {
@@ -281,6 +286,12 @@ function App() {
         onClearProgression={handleClearProgression}
         onUndoLast={handleUndoLast}
         onPlayProgression={handlePlayProgression}
+      />
+
+      {/* Saved progressions */}
+      <SavedProgressions
+        currentProgression={progression}
+        onLoad={handleLoadProgression}
       />
     </div>
   )
