@@ -44,11 +44,34 @@
   font-style: italic;
 }
 
+.explore-readout__actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.explore-readout__add-btn {
+  padding: 6px 14px;
+  border: 1px solid #3b82f6;
+  border-radius: 6px;
+  background: #1e3a5f;
+  color: #6db3ff;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.explore-readout__add-btn:hover {
+  background: #2563eb;
+  color: #fff;
+}
+
 .explore-readout__clear {
-  margin-top: 8px;
-  padding: 4px 12px;
+  padding: 6px 14px;
   border: 1px solid #333;
-  border-radius: 4px;
+  border-radius: 6px;
   background: transparent;
   color: #888;
   font-size: 12px;

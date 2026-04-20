@@ -130,6 +130,24 @@ export function playArpeggio(
 }
 
 /**
+ * Play a sequence of chords with a delay between each.
+ * Each chord is an array of notes played simultaneously.
+ * Used for playing back a progression.
+ */
+export function playChordSequence(
+  chords: readonly (readonly Note[])[],
+  chordDuration: number = 1.0,
+  delayBetween: number = 1.2,
+): void {
+  if (!sampler || !isLoaded) return
+  const now = Tone.now()
+  chords.forEach((chord, i) => {
+    const names = chord.map(noteToToneName)
+    sampler!.triggerAttackRelease(names, chordDuration, now + i * delayBetween)
+  })
+}
+
+/**
  * Set the master volume. Value in decibels (-60 to 0).
  */
 export function setVolume(db: number): void {

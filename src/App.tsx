@@ -7,12 +7,15 @@ import InversionPicker from './components/InversionPicker'
 import ModePicker from './components/ModePicker'
 import type { AppMode } from './components/ModePicker'
 import ExploreReadout from './components/ExploreReadout'
+import SuggestionPanel from './components/SuggestionPanel'
+import type { RememberedChord } from './state/AppState'
 import { getInversions, type InversionName } from './music/inversions'
 import { getFingerNumbers, type Hand } from './music/fingering'
-import type { ChordQuality } from './music/chords'
+import { CHORD_FORMULAS, type ChordQuality } from './music/chords'
 import type { PianoKey } from './music/piano'
-import type { Note, PitchClass } from './music/notes'
-import { initPiano, isPianoReady, playNote } from './audio/pianoSampler'
+import { formatPitchClass, type Note, type PitchClass } from './music/notes'
+import { initPiano, isPianoReady, playNote, playChordSequence } from './audio/pianoSampler'
+import { buildChordNotes } from './music/chordVoicing'
 import './App.css'
 
 function App() {
@@ -28,6 +31,9 @@ function App() {
   // Explore mode state
   const [explorePitchClasses, setExplorePitchClasses] = useState<Set<PitchClass>>(new Set())
   const [exploreNotes, setExploreNotes] = useState<Note[]>([])
+
+  // Progression state
+  const [progression, setProgression] = useState<RememberedChord[]>([])
 
   // Browse mode: inversions
   const inversions = useMemo(() => {
@@ -47,6 +53,58 @@ function App() {
     setSelectedInversion('root')
   }, [])
 
+  const addChordToProgression = useCallback((root: PitchClass, quality: ChordQuality, notes: readonly Note[]) => {
+    const formula = CHORD_FORMULAS.find((f) => f.quality === quality)
+    if (!formula) return
+    const rootName = formatPitchClass(root)
+    const chord: RememberedChord = {
+      root,
+      quality,
+      symbol: `${rootName}${formula.symbol}`,
+      name: `${rootName} ${formula.name}`,
+      voicedNotes: notes,
+    }
+    setProgression((prev) => [...prev, chord])
+  }, [])
+
+  // Browse mode: add with current inversion's notes
+  const handleAddToProgression = useCallback(() => {
+    if (selectedRoot === null || !selectedQuality) return
+    addChordToProgression(selectedRoot, selectedQuality, [...browseChordNotes])
+  }, [selectedRoot, selectedQuality, browseChordNotes, addChordToProgression])
+
+  // Explore mode: add with root-position notes (since explore doesn't have inversions)
+  const handleExploreAddToProgression = useCallback((root: PitchClass, quality: ChordQuality) => {
+    const notes = buildChordNotes(root, quality, 4)
+    addChordToProgression(root, quality, notes)
+  }, [addChordToProgression])
+
+  const handleClearProgression = useCallback(() => {
+    setProgression([])
+  }, [])
+
+  const handleUndoLast = useCallback(() => {
+    setProgression((prev) => prev.slice(0, -1))
+  }, [])
+
+  const handlePlayProgression = useCallback(async () => {
+    if (progression.length === 0) return
+    if (!isPianoReady()) {
+      await initPiano()
+    }
+    // Use the stored voiced notes so inversions play back correctly
+    const chordSequence = progression.map((chord) => [...chord.voicedNotes])
+    playChordSequence(chordSequence)
+  }, [progression])
+
+  // When clicking a suggestion, select that chord AND add it to the progression
+  const handleSuggestionSelect = useCallback((root: PitchClass, quality: ChordQuality) => {
+    handleChordSelect(root, quality)
+    // Suggestions always add as root position in octave 4
+    const notes = buildChordNotes(root, quality, 4)
+    addChordToProgression(root, quality, notes)
+  }, [handleChordSelect, addChordToProgression])
+
   // Build highlighted notes for browse mode
   const browseHighlightedNotes: HighlightedNote[] = useMemo(() => {
     if (!currentInversion || browseChordNotes.length === 0) return []
@@ -58,7 +116,7 @@ function App() {
     }))
   }, [browseChordNotes, currentInversion, selectedHand])
 
-  // Build highlighted notes for explore mode (no fingers, all equal color except first clicked)
+  // Build highlighted notes for explore mode
   const exploreHighlightedNotes: HighlightedNote[] = useMemo(() => {
     return exploreNotes.map((note) => ({
       note,
@@ -151,6 +209,7 @@ function App() {
         <ExploreReadout
           selectedPitchClasses={explorePitchClasses}
           onClear={handleExploreClear}
+          onAddToProgression={handleExploreAddToProgression}
         />
       )}
 
@@ -166,6 +225,28 @@ function App() {
           onKeyClick={handleKeyClick}
         />
       </div>
+
+      {/* Add to progression button (browse mode only) */}
+      {mode === 'browse' && (
+        <div className="add-to-progression">
+          <button
+            className="add-to-progression__btn"
+            onClick={handleAddToProgression}
+            disabled={!hasChord}
+          >
+            Add to progression
+          </button>
+        </div>
+      )}
+
+      {/* Suggestion panel */}
+      <SuggestionPanel
+        progression={progression}
+        onChordSelect={handleSuggestionSelect}
+        onClearProgression={handleClearProgression}
+        onUndoLast={handleUndoLast}
+        onPlayProgression={handlePlayProgression}
+      />
     </div>
   )
 }

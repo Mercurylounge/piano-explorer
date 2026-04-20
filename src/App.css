@@ -56,3 +56,35 @@ body {
   max-width: 100%;
   padding: 16px 0;
 }
+
+/* ── Add to progression ────────────────────────────────────────── */
+
+.add-to-progression {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
+  margin-bottom: 8px;
+}
+
+.add-to-progression__btn {
+  padding: 8px 20px;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background: #1e1e1e;
+  color: #ccc;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.add-to-progression__btn:hover {
+  background: #2a2a2a;
+  border-color: #555;
+  color: #fff;
+}
+
+.add-to-progression__btn:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}

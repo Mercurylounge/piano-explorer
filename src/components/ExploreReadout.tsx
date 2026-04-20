@@ -1,9 +1,10 @@
 /**
  * Explore mode readout — shows chord identification results
  * from the notes the user has clicked on the keyboard.
+ * Includes an "Add to progression" button when a chord is identified.
  */
 
-import { identifyChord, type ChordMatch } from '../music/chords'
+import { identifyChord, type ChordMatch, type ChordQuality } from '../music/chords'
 import { formatPitchClass, type PitchClass } from '../music/notes'
 import { describeChord } from '../music/feel'
 import './ExploreReadout.css'
@@ -11,9 +12,14 @@ import './ExploreReadout.css'
 type Props = {
   selectedPitchClasses: ReadonlySet<PitchClass>
   onClear: () => void
+  onAddToProgression: (root: PitchClass, quality: ChordQuality) => void
 }
 
-export default function ExploreReadout({ selectedPitchClasses, onClear }: Props) {
+export default function ExploreReadout({
+  selectedPitchClasses,
+  onClear,
+  onAddToProgression,
+}: Props) {
   if (selectedPitchClasses.size === 0) {
     return (
       <div className="explore-readout">
@@ -69,9 +75,19 @@ export default function ExploreReadout({ selectedPitchClasses, onClear }: Props)
         </div>
       )}
 
-      <button className="explore-readout__clear" onClick={onClear}>
-        Clear
-      </button>
+      <div className="explore-readout__actions">
+        {primaryMatch && (
+          <button
+            className="explore-readout__add-btn"
+            onClick={() => onAddToProgression(primaryMatch.root, primaryMatch.formula.quality)}
+          >
+            Add {primaryMatch.symbol} to progression
+          </button>
+        )}
+        <button className="explore-readout__clear" onClick={onClear}>
+          Clear
+        </button>
+      </div>
     </div>
   )
 }

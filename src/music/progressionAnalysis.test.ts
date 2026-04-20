@@ -11,7 +11,7 @@ import type { RememberedChord } from '../state/AppState'
 import type { ChordQuality } from './chords'
 
 function chord(root: string, quality: ChordQuality, symbol: string): RememberedChord {
-  return { root: parsePitchClass(root), quality, symbol, name: `${symbol} chord` }
+  return { root: parsePitchClass(root), quality, symbol, name: `${symbol} chord`, voicedNotes: [] }
 }
 
 describe('inferKeyFromProgression', () => {
