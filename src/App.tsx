@@ -3,36 +3,52 @@ import PianoKeyboard from './components/PianoKeyboard'
 import type { HighlightedNote } from './components/PianoKeyboard'
 import ChordBrowser from './components/ChordBrowser'
 import AudioControls from './components/AudioControls'
-import { buildChordNotes } from './music/chordVoicing'
+import InversionPicker from './components/InversionPicker'
+import { getInversions, type InversionName } from './music/inversions'
+import { getFingerNumbers, type Hand } from './music/fingering'
 import type { ChordQuality } from './music/chords'
 import type { PianoKey } from './music/piano'
-import type { PitchClass } from './music/notes'
+import type { Note, PitchClass } from './music/notes'
 import { initPiano, isPianoReady, playNote } from './audio/pianoSampler'
 import './App.css'
 
 function App() {
   const [selectedRoot, setSelectedRoot] = useState<PitchClass | null>(null)
   const [selectedQuality, setSelectedQuality] = useState<ChordQuality | null>(null)
+  const [selectedInversion, setSelectedInversion] = useState<InversionName>('root')
+  const [selectedHand, setSelectedHand] = useState<Hand>('right')
   const [autoPlay, setAutoPlay] = useState(false)
 
-  // Build chord notes in the middle octave (C4)
-  const chordNotes = useMemo(() => {
+  // Get all inversions for the current chord
+  const inversions = useMemo(() => {
     if (selectedRoot === null || !selectedQuality) return []
-    return buildChordNotes(selectedRoot, selectedQuality, 4)
+    return getInversions(selectedRoot, selectedQuality, 4)
   }, [selectedRoot, selectedQuality])
 
-  // Build highlighted notes with root flagged
-  const highlightedNotes: HighlightedNote[] = useMemo(() => {
-    return chordNotes.map((note, i) => ({
-      note,
-      isRoot: i === 0,
-    }))
-  }, [chordNotes])
+  // Get the currently selected inversion's notes
+  const currentInversion = useMemo(() => {
+    return inversions.find((inv) => inv.name === selectedInversion) ?? inversions[0] ?? null
+  }, [inversions, selectedInversion])
 
+  const chordNotes: readonly Note[] = currentInversion?.notes ?? []
+
+  // Reset inversion to root when chord changes
   const handleChordSelect = useCallback((root: PitchClass, quality: ChordQuality) => {
     setSelectedRoot(root)
     setSelectedQuality(quality)
+    setSelectedInversion('root')
   }, [])
+
+  // Build highlighted notes with root flag and finger numbers
+  const highlightedNotes: HighlightedNote[] = useMemo(() => {
+    if (!currentInversion || chordNotes.length === 0) return []
+    const fingers = getFingerNumbers(chordNotes.length, selectedHand)
+    return chordNotes.map((note, i) => ({
+      note,
+      isRoot: i === currentInversion.rootIndex,
+      finger: fingers[i],
+    }))
+  }, [chordNotes, currentInversion, selectedHand])
 
   const handleKeyClick = useCallback(async (key: PianoKey) => {
     if (!isPianoReady()) {
@@ -40,6 +56,13 @@ function App() {
     }
     playNote(key.note)
   }, [])
+
+  const availableInversions = useMemo(
+    () => inversions.map((inv) => inv.name),
+    [inversions],
+  )
+
+  const hasChord = selectedRoot !== null && selectedQuality !== null
 
   return (
     <div className="app">
@@ -53,6 +76,16 @@ function App() {
         selectedQuality={selectedQuality}
         onSelect={handleChordSelect}
       />
+
+      {hasChord && (
+        <InversionPicker
+          availableInversions={availableInversions}
+          selectedInversion={currentInversion?.name ?? 'root'}
+          onInversionChange={setSelectedInversion}
+          selectedHand={selectedHand}
+          onHandChange={setSelectedHand}
+        />
+      )}
 
       <AudioControls
         chordNotes={chordNotes}

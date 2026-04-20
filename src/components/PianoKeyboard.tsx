@@ -21,6 +21,8 @@ import './PianoKeyboard.css'
 export type HighlightedNote = {
   readonly note: Note
   readonly isRoot: boolean
+  /** Optional finger number (1-5) to display on the key. */
+  readonly finger?: number | undefined
 }
 
 type Props = {
@@ -59,11 +61,14 @@ export default function PianoKeyboard({
     [allKeys],
   )
 
-  // Build a lookup map: "pitchClass:octave" → { highlighted, isRoot }
+  // Build a lookup map: "pitchClass:octave" → { isRoot, finger }
   const highlightMap = useMemo(() => {
-    const map = new Map<string, { isRoot: boolean }>()
+    const map = new Map<string, { isRoot: boolean; finger: number | undefined }>()
     for (const hn of highlightedNotes) {
-      map.set(noteKey(hn.note.pitchClass, hn.note.octave), { isRoot: hn.isRoot })
+      map.set(noteKey(hn.note.pitchClass, hn.note.octave), {
+        isRoot: hn.isRoot,
+        finger: hn.finger,
+      })
     }
     return map
   }, [highlightedNotes])
@@ -88,6 +93,7 @@ export default function PianoKeyboard({
       <div className="piano-keyboard__whites">
         {whiteKeys.map((key) => {
           const hlClass = getHighlightClass(key.note.pitchClass, key.note.octave)
+          const entry = highlightMap.get(noteKey(key.note.pitchClass, key.note.octave))
           const noteName = formatPitchClass(key.note.pitchClass)
           const isC = key.note.pitchClass === 0
           return (
@@ -98,6 +104,9 @@ export default function PianoKeyboard({
               aria-label={`${noteName}${key.note.octave}`}
               aria-pressed={isHighlighted(key.note.pitchClass, key.note.octave)}
             >
+              {entry?.finger != null && (
+                <span className="piano-key__finger">{entry.finger}</span>
+              )}
               {isC && (
                 <span className="piano-key__octave-label">
                   C{key.note.octave}
@@ -111,6 +120,7 @@ export default function PianoKeyboard({
         {/* Black keys absolutely positioned over the white key row */}
         {blackKeys.map((key) => {
           const hlClass = getHighlightClass(key.note.pitchClass, key.note.octave)
+          const entry = highlightMap.get(noteKey(key.note.pitchClass, key.note.octave))
           const noteName = formatPitchClass(key.note.pitchClass)
           const whiteIdx = key.whiteKeyIndex
           return (
@@ -124,6 +134,9 @@ export default function PianoKeyboard({
                 left: `calc(${whiteIdx} * (var(--white-key-width) + 1.5px) + var(--white-key-width) - var(--black-key-width) / 2 - 0.75px)`,
               }}
             >
+              {entry?.finger != null && (
+                <span className="piano-key__finger">{entry.finger}</span>
+              )}
               <span className="piano-key__label">{noteName}</span>
             </button>
           )

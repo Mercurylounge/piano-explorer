@@ -1,0 +1,56 @@
+/* ── Inversion & Hand Picker ────────────────────────────────────── */
+
+.inversion-picker {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 8px;
+}
+
+.inversion-picker__group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.inversion-picker__label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #888;
+  margin-right: 4px;
+}
+
+.inversion-picker__btn {
+  padding: 4px 10px;
+  height: 30px;
+  border: 1px solid #333;
+  border-radius: 5px;
+  background: #1e1e1e;
+  color: #ccc;
+  font-size: 12px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  white-space: nowrap;
+}
+
+.inversion-picker__btn:hover {
+  background: #2a2a2a;
+  border-color: #555;
+  color: #fff;
+}
+
+.inversion-picker__btn--selected {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #fff;
+  font-weight: 600;
+}
+
+.inversion-picker__btn--selected:hover {
+  background: #1d4ed8;
+}
