@@ -26,6 +26,7 @@ function App() {
   const [selectedQuality, setSelectedQuality] = useState<ChordQuality | null>(null)
   const [selectedInversion, setSelectedInversion] = useState<InversionName>('root')
   const [selectedHand, setSelectedHand] = useState<Hand>('right')
+  const [selectedOctave, setSelectedOctave] = useState(4)
   const [autoPlay, setAutoPlay] = useState(false)
 
   // Explore mode state
@@ -35,11 +36,11 @@ function App() {
   // Progression state
   const [progression, setProgression] = useState<RememberedChord[]>([])
 
-  // Browse mode: inversions
+  // Browse mode: inversions at the selected octave
   const inversions = useMemo(() => {
     if (selectedRoot === null || !selectedQuality) return []
-    return getInversions(selectedRoot, selectedQuality, 4)
-  }, [selectedRoot, selectedQuality])
+    return getInversions(selectedRoot, selectedQuality, selectedOctave)
+  }, [selectedRoot, selectedQuality, selectedOctave])
 
   const currentInversion = useMemo(() => {
     return inversions.find((inv) => inv.name === selectedInversion) ?? inversions[0] ?? null
@@ -73,11 +74,11 @@ function App() {
     addChordToProgression(selectedRoot, selectedQuality, [...browseChordNotes])
   }, [selectedRoot, selectedQuality, browseChordNotes, addChordToProgression])
 
-  // Explore mode: add with root-position notes (since explore doesn't have inversions)
+  // Explore mode: use the actual clicked notes (preserving their octaves)
   const handleExploreAddToProgression = useCallback((root: PitchClass, quality: ChordQuality) => {
-    const notes = buildChordNotes(root, quality, 4)
+    const notes = exploreNotes.length > 0 ? [...exploreNotes] : buildChordNotes(root, quality, 4)
     addChordToProgression(root, quality, notes)
-  }, [addChordToProgression])
+  }, [addChordToProgression, exploreNotes])
 
   const handleClearProgression = useCallback(() => {
     setProgression([])
@@ -100,10 +101,9 @@ function App() {
   // When clicking a suggestion, select that chord AND add it to the progression
   const handleSuggestionSelect = useCallback((root: PitchClass, quality: ChordQuality) => {
     handleChordSelect(root, quality)
-    // Suggestions always add as root position in octave 4
-    const notes = buildChordNotes(root, quality, 4)
+    const notes = buildChordNotes(root, quality, selectedOctave)
     addChordToProgression(root, quality, notes)
-  }, [handleChordSelect, addChordToProgression])
+  }, [handleChordSelect, addChordToProgression, selectedOctave])
 
   // Build highlighted notes for browse mode
   const browseHighlightedNotes: HighlightedNote[] = useMemo(() => {
@@ -200,6 +200,8 @@ function App() {
               availableInversions={availableInversions}
               selectedInversion={currentInversion?.name ?? 'root'}
               onInversionChange={setSelectedInversion}
+              selectedOctave={selectedOctave}
+              onOctaveChange={setSelectedOctave}
               selectedHand={selectedHand}
               onHandChange={setSelectedHand}
             />
