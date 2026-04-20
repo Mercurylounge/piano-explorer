@@ -2,18 +2,22 @@
 
 ## Completed Phases
 
-- [x] **Phase 1** — Project scaffold (Vite + React 19 + TypeScript strict), music engine copied from chord-explorer (notes, chords, keys, feel, progressions, progression analysis, display), 162 tests passing
-- [x] **Phase 2** — Piano keyboard UI (3 octaves C3–B5, true-to-life styling, key highlighting, responsive)
-- [x] **Phase 3** — Chord browser (root picker, quality picker with beginner/all toggle, chord readout, root note in orange, single-octave highlighting)
-- [x] **Phase 4** — Audio playback (real Salamander piano samples via Tone.js, play/arpeggio/auto-play, volume control, click keys for individual notes)
-- [x] **Phase 5** — Inversions + fingering (root/1st/2nd/3rd inversion, finger numbers 1-5, left/right hand toggle)
-- [x] **Phase 6** — Interactive keyboard mode (Browse/Explore toggle, click keys to build chords, chord identification with alternate matches)
-- [x] **Phase 7** — Suggestions + progressions (suggestion tree with full theory + emotional descriptions, progression history with undo/play/clear, pattern matching, character analysis, octave picker, explore mode add-to-progression with accurate voicing)
+- [x] **Phase 1** — Project scaffold (Vite + React 19 + TypeScript strict), music engine from chord-explorer
+- [x] **Phase 2** — Piano keyboard UI (3 octaves C3–B5, true-to-life styling, responsive)
+- [x] **Phase 3** — Chord browser (root/quality picker, beginner/all toggle, root in orange, single-octave highlighting)
+- [x] **Phase 4** — Audio playback (real Salamander piano samples via Tone.js, play/arpeggio/auto-play, volume)
+- [x] **Phase 5** — Inversions + fingering (root/1st/2nd/3rd inversion, finger numbers 1-5, left/right hand)
+- [x] **Phase 6** — Interactive keyboard mode (Browse/Explore toggle, chord identification)
+- [x] **Phase 7** — Suggestions + progressions (theory descriptions, progression history with undo/play/clear, pattern matching, character analysis, octave picker, explore mode add-to-progression)
+- [x] **Phase 8** — Learning features (6-level guided path, practice mode requiring manual input, theory-based hints, quiz with retry, localStorage progress tracking)
+- [x] **Phase 9** — Polish, save/export, PWA + deploy (save/load/delete progressions, clipboard copy, JSON download, PWA manifest + service worker, GitHub Pages deployment)
 
-## Upcoming
+## Deployment
 
-- [ ] **Phase 8** — Learning features (guided path, quiz mode, progressive difficulty, progress tracking)
-- [ ] **Phase 9** — Polish, save/export, PWA + deploy (localStorage, JSON export, offline support, GitHub Pages)
+- **GitHub repo:** Mercurylounge/piano-explorer (public)
+- **Live URL:** https://mercurylounge.github.io/piano-explorer/
+- **How to redeploy:** `npm run build && npx gh-pages -d dist`
+- **Vite base:** `/piano-explorer/` (set in vite.config.ts for GitHub Pages subdirectory)
 
 ## Future Ideas
 
@@ -23,10 +27,13 @@
 - Import progressions from JSON
 - Scale visualization on the keyboard
 - Two-hand mode (left hand + right hand simultaneously)
+- MIDI keyboard input
+- More learning levels (extended chords, jazz voicings)
 
 ## Stats
 
 - 193 tests passing
 - 29 chord qualities, 18 named progression patterns, 50+ curated move descriptions
+- 6 learning levels, quiz mode with progress tracking
 - Real Salamander Grand Piano samples
 - Zero external music libraries (Tone.js for audio only)
