@@ -8,6 +8,7 @@ import ModePicker from './components/ModePicker'
 import type { AppMode } from './components/ModePicker'
 import ExploreReadout from './components/ExploreReadout'
 import SuggestionPanel from './components/SuggestionPanel'
+import LearnPanel from './components/LearnPanel'
 import type { RememberedChord } from './state/AppState'
 import { getInversions, type InversionName } from './music/inversions'
 import { getFingerNumbers, type Hand } from './music/fingering'
@@ -124,8 +125,27 @@ function App() {
     }))
   }, [exploreNotes])
 
-  const highlightedNotes = mode === 'browse' ? browseHighlightedNotes : exploreHighlightedNotes
-  const chordNotes = mode === 'browse' ? browseChordNotes : exploreNotes
+  // In learn mode, show explore clicks (user's attempts) plus browse highlights
+  // (when hint/answer is shown). In other modes, just one or the other.
+  const highlightedNotes = useMemo(() => {
+    if (mode === 'browse') return browseHighlightedNotes
+    if (mode === 'explore') return exploreHighlightedNotes
+    // Learn mode: merge both — explore clicks are the user's attempts,
+    // browse highlights appear when hint/show answer is used
+    const merged = [...exploreHighlightedNotes]
+    for (const bhn of browseHighlightedNotes) {
+      const alreadyShown = merged.some(
+        (n) => n.note.pitchClass === bhn.note.pitchClass && n.note.octave === bhn.note.octave,
+      )
+      if (!alreadyShown) merged.push(bhn)
+    }
+    return merged
+  }, [mode, browseHighlightedNotes, exploreHighlightedNotes])
+
+  const chordNotes =
+    mode === 'browse'
+      ? browseChordNotes
+      : exploreNotes
 
   const handleKeyClick = useCallback(async (key: PianoKey) => {
     if (!isPianoReady()) {
@@ -133,7 +153,7 @@ function App() {
     }
     playNote(key.note)
 
-    if (mode === 'explore') {
+    if (mode === 'explore' || mode === 'learn') {
       setExplorePitchClasses((prev) => {
         const next = new Set(prev)
         if (next.has(key.note.pitchClass)) {
@@ -162,11 +182,14 @@ function App() {
   const handleExploreClear = useCallback(() => {
     setExplorePitchClasses(new Set())
     setExploreNotes([])
+    // Also clear browse selection so keyboard is fully clean
+    setSelectedRoot(null)
+    setSelectedQuality(null)
   }, [])
 
   const handleModeChange = useCallback((newMode: AppMode) => {
     setMode(newMode)
-    if (newMode === 'explore') {
+    if (newMode === 'explore' || newMode === 'learn') {
       handleExploreClear()
     }
   }, [handleExploreClear])
@@ -187,7 +210,7 @@ function App() {
 
       <ModePicker mode={mode} onModeChange={handleModeChange} />
 
-      {mode === 'browse' ? (
+      {mode === 'browse' && (
         <>
           <ChordBrowser
             selectedRoot={selectedRoot}
@@ -207,11 +230,21 @@ function App() {
             />
           )}
         </>
-      ) : (
+      )}
+
+      {mode === 'explore' && (
         <ExploreReadout
           selectedPitchClasses={explorePitchClasses}
           onClear={handleExploreClear}
           onAddToProgression={handleExploreAddToProgression}
+        />
+      )}
+
+      {mode === 'learn' && (
+        <LearnPanel
+          onChordSelect={handleChordSelect}
+          clickedPitchClasses={explorePitchClasses}
+          onClearClicks={handleExploreClear}
         />
       )}
 

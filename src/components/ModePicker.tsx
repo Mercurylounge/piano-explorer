@@ -1,6 +1,6 @@
 import './ModePicker.css'
 
-export type AppMode = 'browse' | 'explore'
+export type AppMode = 'browse' | 'explore' | 'learn'
 
 type Props = {
   mode: AppMode
@@ -22,6 +22,12 @@ export default function ModePicker({ mode, onModeChange }: Props) {
         onClick={() => onModeChange('explore')}
       >
         Explore
+      </button>
+      <button
+        className={`mode-picker__btn${mode === 'learn' ? ' mode-picker__btn--selected' : ''}`}
+        onClick={() => onModeChange('learn')}
+      >
+        Learn
       </button>
     </div>
   )

@@ -1,0 +1,293 @@
+/* ── Learn Panel ────────────────────────────────────────────────── */
+
+.learn-panel {
+  width: 100%;
+  max-width: 900px;
+  margin-bottom: 24px;
+}
+
+/* ── Tab bar ───────────────────────────────────────────────────── */
+
+.learn-panel__tabs {
+  display: flex;
+  gap: 4px;
+  margin-bottom: 16px;
+  justify-content: center;
+}
+
+.learn-panel__tab {
+  padding: 6px 16px;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background: #1e1e1e;
+  color: #ccc;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.learn-panel__tab:hover {
+  background: #2a2a2a;
+  border-color: #555;
+}
+
+.learn-panel__tab--selected {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ── Level selector ────────────────────────────────────────────── */
+
+.learn-levels {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+  justify-content: center;
+}
+
+.learn-level-btn {
+  padding: 6px 14px;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background: #1e1e1e;
+  color: #ccc;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.learn-level-btn:hover {
+  background: #2a2a2a;
+  border-color: #555;
+}
+
+.learn-level-btn--selected {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #fff;
+  font-weight: 600;
+}
+
+.learn-level-btn--locked {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Level content ─────────────────────────────────────────────── */
+
+.learn-level-info {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.learn-level-info__name {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.learn-level-info__description {
+  font-size: 13px;
+  color: #888;
+  margin-top: 4px;
+  max-width: 600px;
+  margin-left: auto;
+  margin-right: auto;
+  line-height: 1.4;
+}
+
+/* ── Chord cards ───────────────────────────────────────────────── */
+
+.learn-chords {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 8px;
+  margin-bottom: 16px;
+}
+
+.learn-chord-card {
+  padding: 12px 14px;
+  background: #1a1a1a;
+  border: 1px solid #2a2a2a;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.learn-chord-card:hover {
+  background: #222;
+  border-color: #3b82f6;
+}
+
+.learn-chord-card--practised {
+  border-color: #22c55e;
+}
+
+.learn-chord-card__header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 4px;
+}
+
+.learn-chord-card__symbol {
+  font-size: 18px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.learn-chord-card__check {
+  font-size: 14px;
+  color: #22c55e;
+}
+
+.learn-chord-card__tip {
+  font-size: 12px;
+  color: #888;
+  line-height: 1.4;
+}
+
+/* ── Progression practice ──────────────────────────────────────── */
+
+.learn-progression {
+  text-align: center;
+  padding: 12px 16px;
+  background: #161616;
+  border: 1px solid #222;
+  border-radius: 8px;
+  margin-bottom: 16px;
+}
+
+.learn-progression__label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #888;
+  margin-bottom: 6px;
+}
+
+.learn-progression__chords {
+  font-size: 16px;
+  font-weight: 600;
+  color: #6db3ff;
+}
+
+/* ── Quiz ──────────────────────────────────────────────────────── */
+
+.quiz {
+  text-align: center;
+}
+
+.quiz__prompt {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.quiz__instruction {
+  font-size: 14px;
+  color: #888;
+  margin-bottom: 16px;
+}
+
+.quiz__result {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  min-height: 28px;
+}
+
+.quiz__result--correct {
+  color: #22c55e;
+}
+
+.quiz__result--wrong {
+  color: #ef4444;
+}
+
+.quiz__score {
+  font-size: 13px;
+  color: #666;
+  margin-bottom: 12px;
+}
+
+.quiz__actions {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+}
+
+.quiz__btn {
+  padding: 8px 20px;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background: #1e1e1e;
+  color: #ccc;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.quiz__btn:hover {
+  background: #2a2a2a;
+  border-color: #555;
+  color: #fff;
+}
+
+.quiz__btn--primary {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #fff;
+}
+
+.quiz__btn--primary:hover {
+  background: #1d4ed8;
+}
+
+.quiz__hint {
+  font-size: 13px;
+  color: #6db3ff;
+  background: #1a2a3a;
+  border: 1px solid #2a3a4a;
+  border-radius: 8px;
+  padding: 12px 16px;
+  margin: 8px auto 12px;
+  max-width: 500px;
+  line-height: 1.6;
+  text-align: left;
+}
+
+/* ── Progress stats ────────────────────────────────────────────── */
+
+.learn-stats {
+  display: flex;
+  gap: 16px;
+  justify-content: center;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid #222;
+}
+
+.learn-stat {
+  text-align: center;
+}
+
+.learn-stat__value {
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.learn-stat__label {
+  font-size: 11px;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
