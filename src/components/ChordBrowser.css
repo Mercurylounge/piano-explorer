@@ -1,0 +1,190 @@
+/* ── Chord Browser ──────────────────────────────────────────────── */
+
+.chord-browser {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  margin-bottom: 24px;
+  width: 100%;
+  max-width: 900px;
+}
+
+/* ── Picker row ────────────────────────────────────────────────── */
+
+.chord-browser__pickers {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.chord-browser__picker {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.chord-browser__picker-label {
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #888;
+}
+
+/* ── Root note buttons ─────────────────────────────────────────── */
+
+.chord-browser__roots {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.chord-browser__root-btn {
+  width: 42px;
+  height: 36px;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background: #1e1e1e;
+  color: #ccc;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.chord-browser__root-btn:hover {
+  background: #2a2a2a;
+  border-color: #555;
+  color: #fff;
+}
+
+.chord-browser__root-btn--selected {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.3);
+}
+
+.chord-browser__root-btn--selected:hover {
+  background: #1d4ed8;
+}
+
+/* ── Quality buttons ───────────────────────────────────────────── */
+
+.chord-browser__qualities {
+  display: flex;
+  gap: 4px;
+  flex-wrap: wrap;
+  max-width: 480px;
+}
+
+.chord-browser__quality-btn {
+  padding: 6px 12px;
+  height: 36px;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background: #1e1e1e;
+  color: #ccc;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  white-space: nowrap;
+}
+
+.chord-browser__quality-btn:hover {
+  background: #2a2a2a;
+  border-color: #555;
+  color: #fff;
+}
+
+.chord-browser__quality-btn--selected {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 0 8px rgba(37, 99, 235, 0.3);
+}
+
+.chord-browser__quality-btn--selected:hover {
+  background: #1d4ed8;
+}
+
+/* ── More/less toggle ──────────────────────────────────────────── */
+
+.chord-browser__toggle {
+  padding: 4px 10px;
+  border: 1px solid #333;
+  border-radius: 4px;
+  background: transparent;
+  color: #666;
+  font-size: 11px;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.chord-browser__toggle:hover {
+  color: #aaa;
+  border-color: #555;
+}
+
+/* ── Chord readout ─────────────────────────────────────────────── */
+
+.chord-readout {
+  text-align: center;
+  min-height: 60px;
+}
+
+.chord-readout__name {
+  font-size: 28px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: -0.5px;
+}
+
+.chord-readout__notes {
+  font-size: 14px;
+  color: #999;
+  margin-top: 4px;
+}
+
+.chord-readout__intervals {
+  font-size: 13px;
+  color: #666;
+  margin-top: 2px;
+}
+
+.chord-readout__description {
+  font-size: 13px;
+  color: #888;
+  margin-top: 8px;
+  max-width: 600px;
+  line-height: 1.5;
+}
+
+.chord-readout__empty {
+  font-size: 16px;
+  color: #555;
+  font-style: italic;
+}
+
+/* ── Responsive ────────────────────────────────────────────────── */
+
+@media (max-width: 800px) {
+  .chord-browser__pickers {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .chord-browser__roots {
+    justify-content: center;
+  }
+
+  .chord-browser__qualities {
+    justify-content: center;
+  }
+}

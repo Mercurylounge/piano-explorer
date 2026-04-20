@@ -6,18 +6,26 @@
  * geometry where black keys sit between and slightly overlapping
  * adjacent white keys.
  *
- * The component receives a set of highlighted pitch classes (the
- * notes in the current chord) and lights up the corresponding keys.
+ * Highlighting works on specific notes (pitch class + octave) rather
+ * than bare pitch classes, so a chord lights up in exactly one octave
+ * instead of repeating across all three. The root note gets a distinct
+ * color to stand out from the other chord tones.
  */
 
 import { useMemo } from 'react'
 import { generatePianoKeys, type PianoKey } from '../music/piano'
 import { formatPitchClass, type PitchClass } from '../music/notes'
+import type { Note } from '../music/notes'
 import './PianoKeyboard.css'
 
+export type HighlightedNote = {
+  readonly note: Note
+  readonly isRoot: boolean
+}
+
 type Props = {
-  /** Pitch classes to highlight (e.g. the notes of the selected chord). */
-  highlightedPitchClasses?: ReadonlySet<PitchClass>
+  /** Specific notes to highlight, each tagged as root or chord tone. */
+  highlightedNotes?: readonly HighlightedNote[]
   /** Called when any key is clicked. */
   onKeyClick?: (key: PianoKey) => void
   /** Starting octave (default 3). */
@@ -26,8 +34,12 @@ type Props = {
   octaves?: number
 }
 
+function noteKey(pc: PitchClass, octave: number): string {
+  return `${pc}:${octave}`
+}
+
 export default function PianoKeyboard({
-  highlightedPitchClasses = new Set(),
+  highlightedNotes = [],
   onKeyClick,
   startOctave = 3,
   octaves = 3,
@@ -47,6 +59,25 @@ export default function PianoKeyboard({
     [allKeys],
   )
 
+  // Build a lookup map: "pitchClass:octave" → { highlighted, isRoot }
+  const highlightMap = useMemo(() => {
+    const map = new Map<string, { isRoot: boolean }>()
+    for (const hn of highlightedNotes) {
+      map.set(noteKey(hn.note.pitchClass, hn.note.octave), { isRoot: hn.isRoot })
+    }
+    return map
+  }, [highlightedNotes])
+
+  function getHighlightClass(pc: PitchClass, octave: number): string {
+    const entry = highlightMap.get(noteKey(pc, octave))
+    if (!entry) return ''
+    return entry.isRoot ? ' piano-key--root' : ' piano-key--highlighted'
+  }
+
+  function isHighlighted(pc: PitchClass, octave: number): boolean {
+    return highlightMap.has(noteKey(pc, octave))
+  }
+
   return (
     <div
       className="piano-keyboard"
@@ -56,16 +87,16 @@ export default function PianoKeyboard({
       {/* White keys in a flex row */}
       <div className="piano-keyboard__whites">
         {whiteKeys.map((key) => {
-          const highlighted = highlightedPitchClasses.has(key.note.pitchClass)
+          const hlClass = getHighlightClass(key.note.pitchClass, key.note.octave)
           const noteName = formatPitchClass(key.note.pitchClass)
           const isC = key.note.pitchClass === 0
           return (
             <button
               key={`w-${key.index}`}
-              className={`piano-key piano-key--white${highlighted ? ' piano-key--highlighted' : ''}`}
+              className={`piano-key piano-key--white${hlClass}`}
               onClick={() => onKeyClick?.(key)}
               aria-label={`${noteName}${key.note.octave}`}
-              aria-pressed={highlighted}
+              aria-pressed={isHighlighted(key.note.pitchClass, key.note.octave)}
             >
               {isC && (
                 <span className="piano-key__octave-label">
@@ -79,19 +110,16 @@ export default function PianoKeyboard({
 
         {/* Black keys absolutely positioned over the white key row */}
         {blackKeys.map((key) => {
-          const highlighted = highlightedPitchClasses.has(key.note.pitchClass)
+          const hlClass = getHighlightClass(key.note.pitchClass, key.note.octave)
           const noteName = formatPitchClass(key.note.pitchClass)
-          // Use CSS custom property to position each black key
-          // We compute position based on which white key it sits after
-          // The whiteKeyIndex is the index of the white key to the left
           const whiteIdx = key.whiteKeyIndex
           return (
             <button
               key={`b-${key.index}`}
-              className={`piano-key piano-key--black${highlighted ? ' piano-key--highlighted' : ''}`}
+              className={`piano-key piano-key--black${hlClass}`}
               onClick={() => onKeyClick?.(key)}
               aria-label={`${noteName}${key.note.octave}`}
-              aria-pressed={highlighted}
+              aria-pressed={isHighlighted(key.note.pitchClass, key.note.octave)}
               style={{
                 left: `calc(${whiteIdx} * (var(--white-key-width) + 1.5px) + var(--white-key-width) - var(--black-key-width) / 2 - 0.75px)`,
               }}
