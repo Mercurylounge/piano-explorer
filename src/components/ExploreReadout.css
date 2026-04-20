@@ -1,0 +1,62 @@
+/* ── Explore Readout ────────────────────────────────────────────── */
+
+.explore-readout {
+  text-align: center;
+  margin-bottom: 16px;
+  min-height: 80px;
+}
+
+.explore-readout__matches {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.explore-readout__match {
+  font-size: 24px;
+  font-weight: 700;
+  color: #fff;
+}
+
+.explore-readout__match--secondary {
+  font-size: 16px;
+  font-weight: 500;
+  color: #888;
+}
+
+.explore-readout__confidence {
+  font-size: 11px;
+  color: #666;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.explore-readout__notes {
+  font-size: 13px;
+  color: #999;
+  margin-top: 4px;
+}
+
+.explore-readout__empty {
+  font-size: 15px;
+  color: #555;
+  font-style: italic;
+}
+
+.explore-readout__clear {
+  margin-top: 8px;
+  padding: 4px 12px;
+  border: 1px solid #333;
+  border-radius: 4px;
+  background: transparent;
+  color: #888;
+  font-size: 12px;
+  cursor: pointer;
+  transition: all 0.1s ease;
+}
+
+.explore-readout__clear:hover {
+  color: #ccc;
+  border-color: #555;
+}
