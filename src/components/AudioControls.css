@@ -1,0 +1,99 @@
+/* ── Audio Controls ─────────────────────────────────────────────── */
+
+.audio-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 16px;
+  background: #1a1a1a;
+  border-radius: 8px;
+  border: 1px solid #2a2a2a;
+  margin-bottom: 16px;
+}
+
+.audio-controls__btn {
+  padding: 6px 14px;
+  border: 1px solid #333;
+  border-radius: 6px;
+  background: #1e1e1e;
+  color: #ccc;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  white-space: nowrap;
+}
+
+.audio-controls__btn:hover {
+  background: #2a2a2a;
+  border-color: #555;
+  color: #fff;
+}
+
+.audio-controls__btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.audio-controls__btn--active {
+  background: #2563eb;
+  border-color: #3b82f6;
+  color: #fff;
+}
+
+.audio-controls__btn--active:hover {
+  background: #1d4ed8;
+}
+
+.audio-controls__volume {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.audio-controls__volume-label {
+  font-size: 12px;
+  color: #666;
+}
+
+.audio-controls__volume-slider {
+  width: 80px;
+  height: 4px;
+  -webkit-appearance: none;
+  appearance: none;
+  background: #333;
+  border-radius: 2px;
+  outline: none;
+  cursor: pointer;
+}
+
+.audio-controls__volume-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #888;
+  border: none;
+  cursor: pointer;
+  transition: background 0.1s ease;
+}
+
+.audio-controls__volume-slider::-webkit-slider-thumb:hover {
+  background: #aaa;
+}
+
+.audio-controls__volume-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #888;
+  border: none;
+  cursor: pointer;
+}
+
+.audio-controls__status {
+  font-size: 11px;
+  color: #555;
+  font-style: italic;
+}

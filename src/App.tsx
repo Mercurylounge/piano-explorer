@@ -1,35 +1,45 @@
-import { useMemo, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 import PianoKeyboard from './components/PianoKeyboard'
 import type { HighlightedNote } from './components/PianoKeyboard'
 import ChordBrowser from './components/ChordBrowser'
+import AudioControls from './components/AudioControls'
 import { buildChordNotes } from './music/chordVoicing'
 import type { ChordQuality } from './music/chords'
 import type { PianoKey } from './music/piano'
-import { formatPitchClass, type PitchClass } from './music/notes'
+import type { PitchClass } from './music/notes'
+import { initPiano, isPianoReady, playNote } from './audio/pianoSampler'
 import './App.css'
 
 function App() {
   const [selectedRoot, setSelectedRoot] = useState<PitchClass | null>(null)
   const [selectedQuality, setSelectedQuality] = useState<ChordQuality | null>(null)
+  const [autoPlay, setAutoPlay] = useState(false)
 
-  // Build highlighted notes in the middle octave (C4) with root flagged
-  const highlightedNotes: HighlightedNote[] = useMemo(() => {
+  // Build chord notes in the middle octave (C4)
+  const chordNotes = useMemo(() => {
     if (selectedRoot === null || !selectedQuality) return []
-    const notes = buildChordNotes(selectedRoot, selectedQuality, 4)
-    return notes.map((note, i) => ({
+    return buildChordNotes(selectedRoot, selectedQuality, 4)
+  }, [selectedRoot, selectedQuality])
+
+  // Build highlighted notes with root flagged
+  const highlightedNotes: HighlightedNote[] = useMemo(() => {
+    return chordNotes.map((note, i) => ({
       note,
       isRoot: i === 0,
     }))
-  }, [selectedRoot, selectedQuality])
+  }, [chordNotes])
 
-  const handleChordSelect = (root: PitchClass, quality: ChordQuality) => {
+  const handleChordSelect = useCallback((root: PitchClass, quality: ChordQuality) => {
     setSelectedRoot(root)
     setSelectedQuality(quality)
-  }
+  }, [])
 
-  const handleKeyClick = (key: PianoKey) => {
-    console.log(`Clicked: ${formatPitchClass(key.note.pitchClass)}${key.note.octave}`)
-  }
+  const handleKeyClick = useCallback(async (key: PianoKey) => {
+    if (!isPianoReady()) {
+      await initPiano()
+    }
+    playNote(key.note)
+  }, [])
 
   return (
     <div className="app">
@@ -42,6 +52,12 @@ function App() {
         selectedRoot={selectedRoot}
         selectedQuality={selectedQuality}
         onSelect={handleChordSelect}
+      />
+
+      <AudioControls
+        chordNotes={chordNotes}
+        autoPlay={autoPlay}
+        onAutoPlayToggle={() => setAutoPlay((a) => !a)}
       />
 
       <div className="app__keyboard-wrapper">
