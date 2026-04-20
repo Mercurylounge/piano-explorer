@@ -1,0 +1,282 @@
+/* ── Piano Keyboard ──────────────────────────────────────────────────
+ * True-to-life piano layout. White keys are full-height rectangles;
+ * black keys are shorter, narrower, and raised above the whites.
+ *
+ * The keyboard uses CSS Grid on the white keys with black keys
+ * absolutely positioned between them, matching real piano proportions.
+ *
+ * Real piano proportions (approximate):
+ * - White key width:  ~23mm → 1 unit
+ * - Black key width:  ~13mm → ~56% of white
+ * - White key height: ~150mm
+ * - Black key height: ~95mm → ~63% of white
+ */
+
+.piano-keyboard {
+  --white-key-width: 48px;
+  --black-key-width: 30px;
+  --white-key-height: 200px;
+  --black-key-height: 126px;
+  --border-radius: 0 0 4px 4px;
+
+  position: relative;
+  display: inline-flex;
+  background: #1a1a1a;
+  padding: 8px 4px 4px;
+  border-radius: 8px 8px 4px 4px;
+  box-shadow:
+    0 4px 12px rgba(0, 0, 0, 0.4),
+    0 1px 3px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05);
+  user-select: none;
+}
+
+.piano-keyboard__whites {
+  display: flex;
+  position: relative;
+  gap: 1.5px;
+}
+
+/* ── White keys ────────────────────────────────────────────────── */
+
+.piano-key--white {
+  width: var(--white-key-width);
+  height: var(--white-key-height);
+  background: linear-gradient(
+    to bottom,
+    #f8f8f8 0%,
+    #ffffff 4%,
+    #ffffff 85%,
+    #f0f0f0 92%,
+    #e8e8e8 100%
+  );
+  border: 1px solid #c0c0c0;
+  border-top: 1px solid #d8d8d8;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  position: relative;
+  z-index: 1;
+  transition: background 0.06s ease;
+  box-shadow:
+    0 2px 4px rgba(0, 0, 0, 0.15),
+    inset 0 -2px 2px rgba(0, 0, 0, 0.05),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+}
+
+.piano-key--white:hover {
+  background: linear-gradient(
+    to bottom,
+    #f0f0f0 0%,
+    #f5f5f5 4%,
+    #f5f5f5 85%,
+    #e8e8e8 92%,
+    #e0e0e0 100%
+  );
+}
+
+.piano-key--white:active {
+  background: linear-gradient(
+    to bottom,
+    #e8e8e8 0%,
+    #eeeeee 4%,
+    #eeeeee 85%,
+    #e0e0e0 92%,
+    #d8d8d8 100%
+  );
+  box-shadow:
+    0 1px 2px rgba(0, 0, 0, 0.1),
+    inset 0 1px 3px rgba(0, 0, 0, 0.1);
+  transform: translateY(1px);
+}
+
+.piano-key--white.piano-key--highlighted {
+  background: linear-gradient(
+    to bottom,
+    #5ba3f5 0%,
+    #6db3ff 4%,
+    #6db3ff 85%,
+    #4a8fe0 92%,
+    #3d7dcf 100%
+  );
+  border-color: #3a7bd5;
+  box-shadow:
+    0 2px 8px rgba(59, 130, 246, 0.4),
+    inset 0 -2px 2px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4);
+}
+
+.piano-key--white.piano-key--highlighted:hover {
+  background: linear-gradient(
+    to bottom,
+    #4d95e8 0%,
+    #5fa5f0 4%,
+    #5fa5f0 85%,
+    #3d7dcf 92%,
+    #306fc0 100%
+  );
+}
+
+/* ── Black keys ────────────────────────────────────────────────── */
+
+.piano-key--black {
+  width: var(--black-key-width);
+  height: var(--black-key-height);
+  background: linear-gradient(
+    to bottom,
+    #3a3a3a 0%,
+    #2a2a2a 30%,
+    #1a1a1a 85%,
+    #111111 100%
+  );
+  border: 1px solid #000;
+  border-radius: var(--border-radius);
+  cursor: pointer;
+  position: absolute;
+  top: 8px;
+  z-index: 2;
+  transition: background 0.06s ease;
+  box-shadow:
+    0 3px 6px rgba(0, 0, 0, 0.5),
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08);
+}
+
+.piano-key--black:hover {
+  background: linear-gradient(
+    to bottom,
+    #444444 0%,
+    #333333 30%,
+    #222222 85%,
+    #1a1a1a 100%
+  );
+}
+
+.piano-key--black:active {
+  background: linear-gradient(
+    to bottom,
+    #333333 0%,
+    #252525 30%,
+    #181818 85%,
+    #111111 100%
+  );
+  box-shadow:
+    0 1px 3px rgba(0, 0, 0, 0.4),
+    inset 0 1px 3px rgba(0, 0, 0, 0.4);
+  transform: translateY(1px);
+  height: calc(var(--black-key-height) - 1px);
+}
+
+.piano-key--black.piano-key--highlighted {
+  background: linear-gradient(
+    to bottom,
+    #2563eb 0%,
+    #1d4ed8 30%,
+    #1e40af 85%,
+    #1a3696 100%
+  );
+  border-color: #1e3a8a;
+  box-shadow:
+    0 3px 8px rgba(37, 99, 235, 0.5),
+    0 1px 2px rgba(0, 0, 0, 0.4),
+    inset 0 -1px 2px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.piano-key--black.piano-key--highlighted:hover {
+  background: linear-gradient(
+    to bottom,
+    #1d4ed8 0%,
+    #1e40af 30%,
+    #1a3696 85%,
+    #162d80 100%
+  );
+}
+
+/* ── Note labels ───────────────────────────────────────────────── */
+
+.piano-key__label {
+  position: absolute;
+  bottom: 8px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 11px;
+  font-weight: 500;
+  color: #999;
+  pointer-events: none;
+}
+
+.piano-key--white .piano-key__label {
+  color: #999;
+}
+
+.piano-key--black .piano-key__label {
+  color: #666;
+  bottom: 6px;
+  font-size: 10px;
+}
+
+.piano-key--highlighted .piano-key__label {
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ── Octave labels ─────────────────────────────────────────────── */
+
+.piano-key__octave-label {
+  position: absolute;
+  bottom: 22px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 9px;
+  font-weight: 400;
+  color: #bbb;
+  pointer-events: none;
+  opacity: 0.7;
+}
+
+.piano-key--highlighted .piano-key__octave-label {
+  color: rgba(255, 255, 255, 0.7);
+}
+
+/* ── Responsive ────────────────────────────────────────────────── */
+
+@media (max-width: 1100px) {
+  .piano-keyboard {
+    --white-key-width: 38px;
+    --black-key-width: 24px;
+    --white-key-height: 170px;
+    --black-key-height: 107px;
+  }
+
+  .piano-key__label {
+    font-size: 9px;
+  }
+
+  .piano-key--black .piano-key__label {
+    font-size: 8px;
+  }
+}
+
+@media (max-width: 800px) {
+  .piano-keyboard {
+    --white-key-width: 30px;
+    --black-key-width: 20px;
+    --white-key-height: 140px;
+    --black-key-height: 88px;
+  }
+
+  .piano-key__label {
+    font-size: 8px;
+  }
+
+  .piano-key--black .piano-key__label {
+    display: none;
+  }
+
+  .piano-key__octave-label {
+    font-size: 8px;
+  }
+}
