@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0f0f0f" />
+    <meta name="description" content="Learn piano chords, hear them, understand them" />
+    <link rel="manifest" href="/piano-explorer/manifest.json" />
+    <link rel="icon" type="image/svg+xml" href="/piano-explorer/icon.svg" />
+    <link rel="apple-touch-icon" href="/piano-explorer/icon.svg" />
+    <title>Piano Explorer</title>
+    <script type="module" crossorigin src="/piano-explorer/assets/index-Oqo7jTaI.js"></script>
+    <link rel="stylesheet" crossorigin href="/piano-explorer/assets/index-DsGUETRY.css">
+  </head>
+  <body>
+    <div id="root"></div>
+    <script>
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('/piano-explorer/sw.js')
+        })
+      }
+    </script>
+  </body>
+</html>
